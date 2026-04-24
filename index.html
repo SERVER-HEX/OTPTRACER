@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recon Access Terminal</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: black;
+  color: #00ff9c;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 420px;
+  padding: 25px;
+  border-radius: 10px;
+  background: #020202;
+  border: 1px solid #00ff9c;
+  box-shadow: 0 0 20px #00ff9c;
+  text-align: center;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  border: 1px solid #00ff9c;
+  background: black;
+  color: #00ff9c;
+  text-align: center;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: 1px solid #00ff9c;
+  background: black;
+  color: #00ff9c;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #003b2b;
+}
+
+.loader {
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  border: 6px solid #003b2b;
+  border-top: 6px solid #00ff9c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+img {
+  width: 100%;
+  margin-top: 15px;
+  border: 1px solid #00ff9c;
+  display: none;
+}
+
+.price-box {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px dashed #00ff9c;
+}
+
+.footer {
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- KEY -->
+
+<div class="card" id="keyBox">
+
+<h3>[ ENTER RECON KEY ]</h3>
+
+<input id="keyInput"
+placeholder="Enter Recon Key">
+
+<br>
+
+<button onclick="verifyKey()">
+ACCESS
+</button>
+
+<div class="price-box">
+
+<h4>[ SCAN KEY PRICE ]</h4>
+
+<p>2 Scan Keys → 0.000048</p>
+<p>4 Scan Keys → 0.000098</p>
+
+</div>
+
+<div class="footer">
+Made by <b>Mcybera</b>
+</div>
+
+</div>
+
+
+
+<!-- OTP -->
+
+<div class="card"
+id="otpBox"
+style="display:none;">
+
+<h3>[ ENTER ACCESS CODE ]</h3>
+
+<input id="otpInput"
+placeholder="4 or 6 digit OTP">
+
+<br>
+
+<button onclick="verifyOTP()">
+INITIATE
+</button>
+
+</div>
+
+
+
+<!-- LOADING -->
+
+<div class="card"
+id="loadingBox"
+style="display:none;">
+
+<h3>INITIALIZING RECON...</h3>
+
+<div class="loader"></div>
+
+<p>Scanning network...</p>
+
+</div>
+
+
+
+<!-- RESULT -->
+
+<div class="card"
+id="resultBox"
+style="display:none;">
+
+<h3 id="title"></h3>
+
+<p id="name"></p>
+<p id="ip"></p>
+<p id="number"></p>
+
+<img src="geo.png"
+id="geoImage">
+
+<p id="location"></p>
+
+</div>
+
+
+
+<script>
+
+/* Load scan count */
+
+let scans =
+Number(localStorage.getItem("scanCount")) || 0;
+
+
+
+/* Refresh Detection (SAFE) */
+
+if (performance.navigation.type === 1) {
+
+  alert("Page refreshed — scan count saved.");
+
+}
+
+
+
+/* Verify Key */
+
+function verifyKey() {
+
+  let key =
+  document.getElementById("keyInput").value;
+
+  if (scans >= 3) {
+
+    alert("Key Expired — No Scans Left");
+
+    return;
+
+  }
+
+  if (key === "MCYBER(#&24") {
+
+    document.getElementById("keyBox")
+    .style.display = "none";
+
+    document.getElementById("otpBox")
+    .style.display = "block";
+
+  }
+
+  else {
+
+    alert("Invalid Recon Key");
+
+  }
+
+}
+
+
+
+/* Verify OTP */
+
+function verifyOTP() {
+
+  let otp =
+  document.getElementById("otpInput").value;
+
+  if (!/^[0-9]{4}$|^[0-9]{6}$/.test(otp)) {
+
+    alert("Enter 4 or 6 digit OTP");
+
+    return;
+
+  }
+
+  document.getElementById("otpBox")
+  .style.display = "none";
+
+  document.getElementById("loadingBox")
+  .style.display = "block";
+
+  setTimeout(showResult, 3000);
+
+}
+
+
+
+/* Show Result */
+
+function showResult() {
+
+  scans++;
+
+  localStorage.setItem("scanCount", scans);
+
+  document.getElementById("loadingBox")
+  .style.display = "none";
+
+  document.getElementById("resultBox")
+  .style.display = "block";
+
+  let randomValue = Math.random();
+
+  if (randomValue <= 0.5) {
+
+    document.getElementById("title")
+    .innerText = "[ TARGET IDENTIFIED ]";
+
+    document.getElementById("name")
+    .innerText = "NAME: Sunil  (full name:-  Sunil kumar)";
+
+    document.getElementById("ip")
+    .innerText = "IP: 180.214.136.91";
+
+    document.getElementById("number")
+    .innerText = "NUMBER: +91 ******5133 (Email: sunilkumarsunil7784@gmail.com ";
+
+    document.getElementById("geoImage")
+    .style.display = "block";
+
+    document.getElementById("location")
+    .innerText = "LOCATION: INDIA";
+
+  }
+
+  else {
+
+    document.getElementById("title")
+    .innerText = "[ TARGET HIDDEN ]";
+
+    document.getElementById("name")
+    .innerText = "IDENTITY: UNKNOWN";
+
+    document.getElementById("ip")
+    .innerText = "IP: MASKED";
+
+    document.getElementById("number")
+    .innerText = "NUMBER: MASKED";
+
+    document.getElementById("location")
+    .innerText = "LOCATION: UNAVAILABLE";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
